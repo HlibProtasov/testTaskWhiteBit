@@ -7,12 +7,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { TrendingUp, Plus } from "lucide-react";
 import Link from "next/link";
+import { useApp } from "@/components/providers/app-provider";
 
 export default function Home() {
   const { data: marketCount, isLoading: isLoadingCount } = useMarketCount();
   const count = marketCount ? Number(marketCount) : 0;
   const { data: marketsData, isLoading: isLoadingMarkets } = useMarkets(count);
   const { totalVolumeUSD, activeMarkets, isLoading: isLoadingStats } = usePlatformStats();
+  const {currentTimestamp} = useApp()
 
   return (
     <div className="w-full px-6 py-8 max-w-7xl mx-auto">
@@ -102,6 +104,8 @@ export default function Home() {
                   resolutionTime={Number(resolutionTime)}
                   totalVolume={totalVolume}
                   status={status}
+                  currentTimestamp={currentTimestamp}
+                  
                 />
               );
             })}

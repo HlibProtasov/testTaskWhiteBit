@@ -4,7 +4,6 @@ pragma solidity ^0.8.30;
 import "@openzeppelin/contracts/access/Ownable.sol";
 
 contract ReputationSystem is Ownable {
-
     mapping(address => uint256) public reputation;
     mapping(address => uint256) public totalBets;
     mapping(address => uint256) public correctBets;
@@ -65,12 +64,9 @@ contract ReputationSystem is Ownable {
         return (rep * (50 + accuracy)) / 100;
     }
 
-    function getStats(address user) external view returns (
-        uint256 rep,
-        uint256 total,
-        uint256 correct,
-        uint256 accuracy
-    ) {
+    function getStats(
+        address user
+    ) external view returns (uint256 rep, uint256 total, uint256 correct, uint256 accuracy) {
         rep = reputation[user] == 0 ? BASE_REPUTATION : reputation[user];
         total = totalBets[user];
         correct = correctBets[user];

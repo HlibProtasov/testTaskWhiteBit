@@ -9,19 +9,25 @@ async function main() {
   const repAddress = await reputationSystem.getAddress();
   console.log("ReputationSystem:", repAddress);
 
-  const PredictionMarket = await ethers.getContractFactory("PredictionMarket");
+  const PredictionMarket = await ethers.getContractFactory("WorldCupBetting");
   const predictionMarket = await PredictionMarket.deploy(repAddress);
   await predictionMarket.waitForDeployment();
   const marketAddress = await predictionMarket.getAddress();
   console.log("PredictionMarket:", marketAddress);
 
-  await reputationSystem.setPredictionMarket(marketAddress);
+  const setPredictionMarketTx = await reputationSystem.setPredictionMarket(marketAddress);
+  await setPredictionMarketTx.wait(1);
+
   console.log("Connected contracts");
+  
 
   const MockERC20 = await ethers.getContractFactory("MockERC20");
   const usdc = await MockERC20.deploy("Mock USDC", "USDC");
   await usdc.waitForDeployment();
+
   const usdcAddress = await usdc.getAddress();
+  
+  await predictionMarket.addAllowedToken(usdcAddress);
   console.log("Mock USDC:", usdcAddress);
 
   console.log("\n=== SAVE THESE ADDRESSES ===");

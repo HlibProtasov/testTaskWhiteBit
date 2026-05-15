@@ -127,7 +127,6 @@ export function CreateMarketFormDynamic() {
     } catch (error) {
       console.error("Error creating market:", error);
       toast.error("Failed to create market. Please try again.");
-      setIsSubmitting(false);
     }
   };
 
@@ -140,6 +139,13 @@ export function CreateMarketFormDynamic() {
       router.push("/");
     }
   }, [isSuccess, hash, router]);
+
+
+  useEffect(() => {
+    if (!isPending && !isConfirming) {
+      setIsSubmitting(false);
+    }
+  }, [isPending, isConfirming]);
 
   return (
     <Form {...form}>

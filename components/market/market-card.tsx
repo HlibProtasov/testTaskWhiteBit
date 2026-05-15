@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useMarketPools, useMarketTokenAddress } from "@/lib/hooks/useMarkets";
 import { PlusCircle } from "lucide-react";
 import { formatEther, formatUnits, zeroAddress } from "viem";
+import { useBlock } from "wagmi";
 
 interface MarketCardProps {
   id: number;
@@ -16,6 +17,7 @@ interface MarketCardProps {
   resolutionTime: number;
   totalVolume: bigint;
   status: number;
+  currentTimestamp: number;
 }
 
 export function MarketCard({
@@ -24,12 +26,18 @@ export function MarketCard({
   outcomes,
   totalVolume,
   status,
+  resolutionTime,
+  currentTimestamp
 }: MarketCardProps) {
   const { pools } = useMarketPools(id, outcomes.length);
   const { data: tokenAddress } = useMarketTokenAddress(id);
 
+
+
   // Check if it's an ETH market or ERC20 market
   const isEthMarket = !tokenAddress || tokenAddress === zeroAddress;
+
+  const isExpired = currentTimestamp > resolutionTime ? true : false;
 
   // Format volume based on token type
   const formatVolume = () => {
@@ -96,12 +104,14 @@ export function MarketCard({
             {formatVolume()} volume
           </div>
           <div className="flex items-center gap-2">
-            <Badge
-              variant="secondary"
-              className={`${getStatusColor()} text-xs px-2 py-0.5 border-0`}
-            >
-              {status === 0 ? 'Open' : status === 1 ? 'Closed' : status === 2 ? 'Resolved' : 'Cancelled'}
-            </Badge>
+          <Badge variant="secondary" className={`${getStatusColor()} text-xs px-2 py-0.5 border-0`}>
+            {status === 0 && isExpired
+              ? 'Awaiting Resolution'
+              : status === 0 ? 'Open'
+              : status === 1 ? 'Closed'
+              : status === 2 ? 'Resolved'
+              : 'Cancelled'}
+          </Badge>
             <Link href={`/markets/${id}`}>
               <Button size="sm" variant="ghost" className="h-8 w-8 p-0">
                 <PlusCircle className="h-4 w-4" />

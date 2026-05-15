@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Search } from "lucide-react";
 import { useState } from "react";
-
+import { useApp  } from "@/components/providers/app-provider";
 type MarketResult = {
   result?: unknown;
   status: "success" | "failure";
@@ -19,6 +19,7 @@ export default function MarketsPage() {
   const count = marketCount ? Number(marketCount) : 0;
   const { data: marketsData, isLoading: isLoadingMarkets } = useMarkets(count);
   const [searchQuery, setSearchQuery] = useState("");
+  const {currentTimestamp} = useApp();
 
   const filterMarkets = (statusFilter?: number): MarketResult[] => {
     if (!marketsData) return [];
@@ -36,6 +37,7 @@ export default function MarketsPage() {
       return matchesSearch && matchesStatus;
     }) as MarketResult[];
   };
+    
 
   return (
     <div className="w-full px-6 py-8 max-w-7xl mx-auto">
@@ -68,6 +70,7 @@ export default function MarketsPage() {
 
         <TabsContent value="all">
           <MarketGrid
+          currentTimestamp={currentTimestamp}
             markets={filterMarkets()}
             isLoading={isLoadingCount || isLoadingMarkets}
           />
@@ -75,6 +78,7 @@ export default function MarketsPage() {
 
         <TabsContent value="open">
           <MarketGrid
+            currentTimestamp={currentTimestamp}
             markets={filterMarkets(0)}
             isLoading={isLoadingCount || isLoadingMarkets}
           />
@@ -82,6 +86,7 @@ export default function MarketsPage() {
 
         <TabsContent value="closed">
           <MarketGrid
+            currentTimestamp={currentTimestamp}
             markets={filterMarkets(1)}
             isLoading={isLoadingCount || isLoadingMarkets}
           />
@@ -90,6 +95,7 @@ export default function MarketsPage() {
         <TabsContent value="resolved">
           <MarketGrid
             markets={filterMarkets(2)}
+            currentTimestamp={currentTimestamp}
             isLoading={isLoadingCount || isLoadingMarkets}
           />
         </TabsContent>
@@ -100,7 +106,7 @@ export default function MarketsPage() {
 
 
 
-function MarketGrid({ markets, isLoading }: { markets: MarketResult[]; isLoading: boolean }) {
+function MarketGrid({ markets, isLoading, currentTimestamp }: { markets: MarketResult[]; isLoading: boolean, currentTimestamp: number }) {
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -134,6 +140,7 @@ function MarketGrid({ markets, isLoading }: { markets: MarketResult[]; isLoading
             resolutionTime={Number(resolutionTime)}
             totalVolume={totalVolume}
             status={status}
+            currentTimestamp={currentTimestamp}
           />
         );
       })}

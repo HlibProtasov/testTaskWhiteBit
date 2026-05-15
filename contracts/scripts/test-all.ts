@@ -1,4 +1,5 @@
 import { ethers } from "hardhat";
+import { isAddress, getAddress } from "ethers"
 
 /**
  * COMPLETE TEST WORKFLOW
@@ -25,12 +26,12 @@ async function main() {
   console.log(`   ${owner.address}\n`);
 
   // Contract addresses
-  const REPUTATION_ADDRESS = process.env.REPUTATION_ADDRESS!;
-  const MARKET_ADDRESS = process.env.MARKET_ADDRESS!;
-  const USDC_ADDRESS = process.env.USDC_ADDRESS!;
+  const REPUTATION_ADDRESS = getAddress(process.env.REPUTATION_ADDRESS!);
+  const MARKET_ADDRESS = getAddress(process.env.MARKET_ADDRESS!);
+  const USDC_ADDRESS = getAddress(process.env.USDC_ADDRESS!);
 
   const ReputationSystem = await ethers.getContractAt("ReputationSystem", REPUTATION_ADDRESS);
-  const PredictionMarket = await ethers.getContractAt("PredictionMarket", MARKET_ADDRESS);
+  const PredictionMarket = await ethers.getContractAt("WorldCupBetting", MARKET_ADDRESS);
   const MockUSDC = await ethers.getContractAt("MockERC20", USDC_ADDRESS);
 
   console.log("📝 Contracts:");
@@ -132,6 +133,7 @@ async function main() {
   await (await PredictionMarket.connect(user3).placeBet(marketId3, 0, ethers.parseUnits("50", 18), 0)).wait();
   console.log("   💰 Bets: 50, 100, 50 USDC\n");
 
+  // this needed?
   const betId7 = await PredictionMarket.betCount() - 2n;
   const betId9 = await PredictionMarket.betCount();
 

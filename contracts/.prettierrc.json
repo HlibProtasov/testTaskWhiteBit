@@ -1,0 +1,14 @@
+{
+  "plugins": ["prettier-plugin-solidity"],
+  "tabWidth": 4,
+  "printWidth": 120,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": false,
+  "bracketSpacing": true,
+  "solidity": {
+    "parser": "solidity-parse",
+    "tabWidth": 4,
+    "printWidth": 120
+  }
+}

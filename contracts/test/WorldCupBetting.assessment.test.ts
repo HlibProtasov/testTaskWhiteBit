@@ -265,6 +265,8 @@ describe("World Cup on-chain betting (assessment scenarios)", function () {
     const resolution = (await time.latest()) + 86400;
     const tokenAddr = await usdc.getAddress();
 
+    await predictionMarket.addAllowedToken(tokenAddr);
+    
     await predictionMarket.createMarket(
       "World Cup sponsor pool: total goals over 170?",
       "YES if total tournament goals exceed 170.",

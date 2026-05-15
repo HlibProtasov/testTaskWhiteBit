@@ -19,6 +19,8 @@ import { useMarketBetHistory } from "@/lib/hooks/useEventHistory";
 import { parseEther, formatEther } from "viem";
 import { formatDistanceToNow } from "date-fns";
 import Link from "next/link";
+import { useApp } from "@/components/providers/app-provider";
+
 
 
 export default function MarketDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -34,6 +36,7 @@ export default function MarketDetailPage({ params }: { params: Promise<{ id: str
 
   const [selectedOutcome, setSelectedOutcome] = useState<number | null>(null);
   const [betAmount, setBetAmount] = useState("");
+  const { currentTimestamp } = useApp();
 
   // Check if this is an ERC20 market
   const isERC20Market = tokenAddress && tokenAddress !== "0x0000000000000000000000000000000000000000";
@@ -355,7 +358,7 @@ export default function MarketDetailPage({ params }: { params: Promise<{ id: str
             </div>
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Resolution Time</span>
-              <span>{formatTimeRemaining(Number(resolutionTime))}</span>
+              <span>{formatTimeRemaining(currentTimestamp, Number(resolutionTime))}</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Status</span>

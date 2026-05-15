@@ -17,9 +17,8 @@ export function formatDate(timestamp: number): string {
   });
 }
 
-export function formatTimeRemaining(timestamp: number): string {
-  const now = Math.floor(Date.now() / 1000);
-  const diff = timestamp - now;
+export function formatTimeRemaining(currentTimestamp: number, marketTimestamp: number): string {
+  const diff = currentTimestamp - marketTimestamp;
 
   if (diff <= 0) return "Ended";
 

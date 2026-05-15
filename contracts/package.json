@@ -7,7 +7,8 @@
     "compile": "hardhat compile",
     "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
     "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
-    "test-all": "hardhat run scripts/test-all.ts --network sepolia"
+    "test-all": "hardhat run scripts/test-all.ts --network sepolia",
+    "format": "prettier --write 'contracts/**/*.sol'"
   },
   "keywords": [],
   "author": "",
@@ -21,11 +22,14 @@
     "@nomicfoundation/hardhat-verify": "^2.1.1",
     "@typechain/ethers-v6": "^0.5.1",
     "@typechain/hardhat": "^9.1.0",
+    "@types/chai": "^4.3.20",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^24.8.1",
-    "chai": "^6.2.0",
+    "@types/node": "^20.0.0",
+    "chai": "^4.5.0",
     "ethers": "^6.15.0",
     "hardhat": "^2.26.3",
+    "prettier": "^3.8.3",
+    "prettier-plugin-solidity": "^2.3.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   },

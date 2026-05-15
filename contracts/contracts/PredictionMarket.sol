@@ -11,7 +11,6 @@ interface IReputationSystem {
 }
 
 contract PredictionMarket is ReentrancyGuard, Ownable {
-
     struct Market {
         uint256 id;
         string question;
@@ -38,7 +37,12 @@ contract PredictionMarket is ReentrancyGuard, Ownable {
         bool claimed;
     }
 
-    enum MarketStatus { Open, Closed, Resolved, Cancelled }
+    enum MarketStatus {
+        Open,
+        Closed,
+        Resolved,
+        Cancelled
+    }
 
     uint256 public marketCount;
     uint256 public betCount;
@@ -184,7 +188,7 @@ contract PredictionMarket is ReentrancyGuard, Ownable {
             reputationSystem.updateReputation(msg.sender, true);
 
             if (market.tokenAddress == address(0)) {
-                (bool success, ) = payable(msg.sender).call{value: netPayout}("");
+                (bool success, ) = payable(msg.sender).call{ value: netPayout }("");
                 require(success, "ETH transfer failed");
             } else {
                 IERC20(market.tokenAddress).transfer(msg.sender, netPayout);
@@ -243,12 +247,12 @@ contract PredictionMarket is ReentrancyGuard, Ownable {
         if (market.tokenAddress == address(0)) {
             // ETH market - payment in ETH
             require(msg.value >= price, "Insufficient ETH");
-            (bool success, ) = payable(seller).call{value: price}("");
+            (bool success, ) = payable(seller).call{ value: price }("");
             require(success, "ETH transfer failed");
 
             // Refund excess
             if (msg.value > price) {
-                (bool refundSuccess, ) = payable(msg.sender).call{value: msg.value - price}("");
+                (bool refundSuccess, ) = payable(msg.sender).call{ value: msg.value - price }("");
                 require(refundSuccess, "Refund failed");
             }
         } else {
@@ -271,7 +275,7 @@ contract PredictionMarket is ReentrancyGuard, Ownable {
         collectedFees[_tokenAddress] = 0;
 
         if (_tokenAddress == address(0)) {
-            (bool success, ) = payable(owner()).call{value: fees}("");
+            (bool success, ) = payable(owner()).call{ value: fees }("");
             require(success, "ETH transfer failed");
         } else {
             IERC20(_tokenAddress).transfer(owner(), fees);
@@ -288,9 +292,7 @@ contract PredictionMarket is ReentrancyGuard, Ownable {
         return collectedFees[_tokenAddress];
     }
 
-    function calculateShares(uint256 _marketId, uint256 _outcomeIndex, uint256 _amount)
-        public view returns (uint256)
-    {
+    function calculateShares(uint256 _marketId, uint256 _outcomeIndex, uint256 _amount) public view returns (uint256) {
         uint256 currentPool = outcomePools[_marketId][_outcomeIndex];
         if (currentPool == 0) return _amount * 100;
 
@@ -300,9 +302,7 @@ contract PredictionMarket is ReentrancyGuard, Ownable {
         return (_amount * 100 * totalPool) / (newPool * currentPool);
     }
 
-    function getPrice(uint256 _marketId, uint256 _outcomeIndex)
-        public view returns (uint256)
-    {
+    function getPrice(uint256 _marketId, uint256 _outcomeIndex) public view returns (uint256) {
         uint256 pool = outcomePools[_marketId][_outcomeIndex];
         uint256 total = getTotalPool(_marketId);
 
@@ -331,18 +331,24 @@ contract PredictionMarket is ReentrancyGuard, Ownable {
      * @notice Get market details including token address
      * @dev Updated to include tokenAddress in return values
      */
-    function getMarket(uint256 _marketId) external view returns (
-        uint256 id,
-        string memory question,
-        string memory description,
-        string[] memory outcomes,
-        uint256 resolutionTime,
-        address arbitrator,
-        address creator,
-        MarketStatus status,
-        uint256 totalVolume,
-        address tokenAddress
-    ) {
+    function getMarket(
+        uint256 _marketId
+    )
+        external
+        view
+        returns (
+            uint256 id,
+            string memory question,
+            string memory description,
+            string[] memory outcomes,
+            uint256 resolutionTime,
+            address arbitrator,
+            address creator,
+            MarketStatus status,
+            uint256 totalVolume,
+            address tokenAddress
+        )
+    {
         Market storage m = markets[_marketId];
         return (
             m.id,
